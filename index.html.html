@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa de Talleres PPOHA-HTR | Centro de Investigación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            display: inline-block;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        .stats-bar {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .event-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .event-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .status-available {
+            background: #e8f5e8;
+            color: #2e7d2e;
+        }
+
+        .status-filling {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-full {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .event-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .event-date {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .event-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .event-capacity {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .capacity-bar {
+            flex: 1;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin: 0 10px;
+            overflow: hidden;
+        }
+
+        .capacity-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .register-btn {
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .register-btn:hover::before {
+            left: 100%;
+        }
+
+        .register-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .register-btn:active {
+            transform: scale(0.98);
+        }
+
+        .registered {
+            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+        }
+
+        .btn-full {
+            background: linear-gradient(135deg, #757575, #bdbdbd);
+            cursor: not-allowed;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation: modalSlideIn 0.5s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .close {
+            color: white;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        .close:hover {
+            opacity: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .support-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .support-title {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .support-schedule {
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1001;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #f44336, #e57373);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .event-card {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-bar {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Programa de Talleres PPOHA-HTR</h1>
+            <p class="subtitle">Centro de Investigación | Semestre Agosto-Diciembre 2025</p>
+            <div class="contact-info">
+                📧 milton.fajardo1@dewey.edu | 📞 787-710-9459 Ext. 117
+            </div>
+        </div>
+
+        <!-- Panel de Estadísticas -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number" id="totalInscripciones">0</div>
+                <div class="stat-label">Total Inscripciones</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="eventosActivos">6</div>
+                <div class="stat-label">Eventos Disponibles</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="cuposDisponibles">215</div>
+                <div class="stat-label">Cupos Totales</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="diasRestantes">11</div>
+                <div class="stat-label">Días para APA</div>
+            </div>
+        </div>
+
+        <div class="events-grid">
+            <div class="event-card" data-event="apa">
+                <div class="event-status status-available">Disponible</div>
+                <div class="event-title">📚 Taller APA</div>
+                <div class="event-date">27 de Septiembre</div>
+                <div class="event-description">
+                    Aprende las normas APA más actualizadas para tus trabajos de investigación. Formato, citas, referencias y herramientas digitales especializadas.
+                </div>
+                <div class="event-capacity">
+                    <span>Inscritos: <span id="apa-count">0</span>/50</span>
+                    <div class="capacity-bar">
+                        <div class="capacity-fill" id="apa-bar" style="width: 0%"></div>
+                    </div>
+                    <span>Disponibles: <span id="apa-available">50</span></span>
+                </div>
+                <button class="register-btn" data-event="apa">¡Inscríbete Ahora!</button>
+            </div>
+
+            <div class="event-card" data-event="ia">
+                <div class="event-status status-available">Disponible</div>
+                <div class="event-title">🤖 IA para la Investigación</div>
+                <div class="event-date">18 de Octubre & 1 de Noviembre</div>
+                <div class="event-description">
+                    Descubre cómo usar ChatGPT, Claude y otros LLM para potenciar tu investigación académica. Incluye herramientas prácticas y casos reales.
+                </div>
+                <div class="event-capacity">
+                    <span>Inscritos: <span id="ia-count">0</span>/30</span>
+                    <div class="capacity-bar">
+                        <div class="capacity-fill" id="ia-bar" style="width: 0%"></div>
+                    </div>
+                    <span>Disponibles: <span id="ia-available">30</span></span>
+                </div>
+                <button class="register-btn" data-event="ia">¡Inscríbete Ahora!</button>
+            </div>
+
+            <div class="event-card" data-event="articulos">
+                <div class="event-status status-available">Cupos Limitados</div>
+                <div class="event-title"✍️ Escribir Artículos para Publicación</div>
+                <div class="event-date">Programa con Mentores</div>
+                <div class="event-description">
+                    Programa especial con mentores para estudiantes y docentes. Aprende metodología de redacción científica y proceso de publicación.
+                </div>
+                <div class="event-capacity">
+                    <span>Inscritos: <span id="articulos-count">0</span>/20</span>
+                    <div class="capacity-bar">
+                        <div class="capacity-fill" id="articulos-bar" style="width: 0%"></div>
+                    </div>
+                    <span>Disponibles: <span id="articulos-available">20</span></span>
+                </div>
+                <button class="register-btn" data-event="articulos">¡Inscríbete Ahora!</button>
+            </div>
+
+            <div class="event-card" data-event="metodologia-sabados">
+                <div class="event-status status-available">Disponible</div>
+                <div class="event-title">🔬 Metodología Científica (Sábados)</div>
+                <div class="event-date">11 & 24 de Octubre, 22 de Noviembre</div>
+                <div class="event-description">
+                    Para investigadores principiantes. Diseño de investigación, formulación de hipótesis y métodos cuantitativos/cualitativos.
+                </div>
+                <div class="event-capacity">
+                    <span>Inscritos: <span id="metodologia-sabados-count">0</span>/40</span>
+                    <div class="capacity-bar">
+                        <div class="capacity-fill" id="metodologia-sabados-bar" style="width: 0%"></div>
+                    </div>
+                    <span>Disponibles: <span id="metodologia-sabados-available">40</span></span>
+                </div>
+                <button class="register-btn" data-event="metodologia-sabados">¡Inscríbete Ahora!</button>
+            </div>
+
+            <div class="event-card" data-event="metodologia-jueves">
+                <div class="event-status status-available">Disponible</div>
+                <div class="event-title">🔬 Metodología Científica (Jueves)</div>
+                <div class="event-date">16 & 30 de Octubre, 6 de Noviembre</div>
+                <div class="event-description">
+                    Para investigadores principiantes. Misma formación que los sábados pero en modalidad de días jueves para mayor flexibilidad.
+                </div>
+                <div class="event-capacity">
+                    <span>Inscritos: <span id="metodologia-jueves-count">0</span>/40</span>
+                    <div class="capacity-bar">
+                        <div class="capacity-fill" id="metodologia-jueves-bar" style="width: 0%"></div>
+                    </div>
+                    <span>Disponibles: <span id="metodologia-jueves-available">40</span></span>
+                </div>
+                <button class="register-btn" data-event="metodologia-jueves">¡Inscríbete Ahora!</button>
+            </div>
+
+            <div class="event-card" data-event="tabla-contenido">
+                <div class="event-status status-available">Disponible</div>
+                <div class="event-title">📋 Tabla de Contenido Profesional</div>
+                <div class="event-date">6 de Diciembre</div>
+                <div class="event-description">
+                    Aprende cómo insertar y formatear correctamente la tabla de contenido automática en Word. Formato profesional garantizado.
+                </div>
+                <div class="event-capacity">
+                    <span>Inscritos: <span id="tabla-contenido-count">0</span>/35</span>
+                    <div class="capacity-bar">
+                        <div class="capacity-fill" id="tabla-contenido-bar" style="width: 0%"></div>
+                    </div>
+                    <span>Disponibles: <span id="tabla-contenido-available">35</span></span>
+                </div>
+                <button class="register-btn" data-event="tabla-contenido">¡Inscríbete Ahora!</button>
+            </div>
+        </div>
+
+        <div class="support-section">
+            <div class="support-title">💻 Apoyo Tecnológico Continuo</div>
+            <p>Desde encender una laptop hasta programarla. ¡Estamos aquí para ayudarte con la tecnología!</p>
+            <div class="support-schedule">
+                <strong>TODOS LOS SÁBADOS</strong><br>
+                8 de Septiembre al 15 de Diciembre<br>
+                Centro de Investigación<br>
+                <em>¡Sin cita previa! Solo llega y recibe ayuda personalizada.</em>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Inscripción -->
+    <div id="registrationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle">Inscripción al Taller</h2>
+                <p id="modalSubtitle">Completa tus datos para confirmar tu participación</p>
+            </div>
+            <div class="modal-body">
+                <form id="registrationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo *</label>
+                            <input type="text" id="nombre" name="nombre" required placeholder="Ej: María González López">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico *</label>
+                            <input type="email" id="email" name="email" required placeholder="tu.email@estudiantil.edu">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefono">Teléfono/WhatsApp</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="787-123-4567">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tipo">Tipo de Participante *</label>
+                            <select id="tipo" name="tipo" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="estudiante-pregrado">Estudiante de Pregrado</option>
+                                <option value="estudiante-graduado">Estudiante Graduado</option>
+                                <option value="docente">Docente</option>
+                                <option value="investigador">Investigador</option>
+                                <option value="administrativo">Personal Administrativo</option>
+                                <option value="externo">Participante Externo</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="programa">Programa/Departamento/Institución</label>
+                        <input type="text" id="programa" name="programa" placeholder="Ej: Maestría en Educación, Departamento de Psicología">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nivel">Nivel de Experiencia en el Tema</label>
+                        <select id="nivel" name="nivel">
+                            <option value="principiante">Principiante - Primera vez con el tema</option>
+                            <option value="basico">Básico - Algo de conocimiento previo</option>
+                            <option value="intermedio">Intermedio - Experiencia moderada</option>
+                            <option value="avanzado">Avanzado - Mucha experiencia</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expectativas">¿Qué esperas aprender específicamente en este taller?</label>
+                        <textarea id="expectativas" name="expectativas" rows="3" placeholder="Describe brevemente tus objetivos y expectativas para este taller..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="como-supiste">¿Cómo te enteraste de este programa?</label>
+                        <select id="como-supiste" name="como_supiste">
+                            <option value="">Seleccionar...</option>
+                            <option value="email">Email institucional</option>
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="redes-sociales">Redes sociales</option>
+                            <option value="profesor">Un profesor me informó</option>
+                            <option value="compañero">Un compañero me recomendó</option>
+                            <option value="cartel">Vi un cartel en el campus</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <input type="hidden" id="eventoSeleccionado" name="evento">
+                    <input type="hidden" id="timestamp" name="timestamp">
+                    <input type="hidden" id="numero-registro" name="numero_registro">
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        Confirmar Inscripción
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificaciones -->
+    <div class="notification" id="notification">
+        <div id="notificationMessage">¡Inscripción completada exitosamente! 🎉</div>
+    </div>
+
+    <script>
+        // Configuración del sistema
+        const CONFIG = {
+            // URL actualizada del Web App v3 - FINAL
+            scriptURL: 'https://script.google.com/macros/s/AKfycby6nYAbt128CC8xDuBI5zBdNsAMrZQf9_okUL5a0UglKUXS-eBmt783_5EGLdGM6F0o/exec',
+            eventos: {
+                'apa': { nombre: 'Taller APA', capacidad: 50, fecha: '27 de Septiembre' },
+                'ia': { nombre: 'IA para la Investigación', capacidad: 30, fecha: '18 Oct & 1 Nov' },
+                'articulos': { nombre: 'Escribir Artículos para Publicación', capacidad: 20, fecha: 'Programa con Mentores' },
+                'metodologia-sabados': { nombre: 'Metodología Científica (Sábados)', capacidad: 40, fecha: '11 & 24 Oct, 22 Nov' },
+                'metodologia-jueves': { nombre: 'Metodología Científica (Jueves)', capacidad: 40, fecha: '16 & 30 Oct, 6 Nov' },
+                'tabla-contenido': { nombre: 'Tabla de Contenido', capacidad: 35, fecha: '6 de Diciembre' }
+            }
+        };
+
+        // Sistema de datos en memoria
+        let sistemaData = {
+            inscripciones: {},
+            totalInscripciones: 0,
+            inscripcionesPorEvento: {}
+        };
+
+        // Inicializar contadores por evento
+        Object.keys(CONFIG.eventos).forEach(eventKey => {
+            sistemaData.inscripcionesPorEvento[eventKey] = 0;
+        });
+
+        let currentEvent = '';
+        let registrationCounter = 1000;
+
+        // Inicializar sistema
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSystem();
+            loadFromLocalStorage();
+            updateAllCounters();
+            setupEventListeners();
+            startCountdownTimer();
+        });
+
+        function initializeSystem() {
+            console.log('🚀 Iniciando Sistema PPOHA-HTR...');
+            
+            // Animación de entrada para las cards
+            const cards = document.querySelectorAll('.event-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }
+
+        function setupEventListeners() {
+            // Event listeners para botones de inscripción
+            document.querySelectorAll('.register-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (!this.disabled) {
+                        const eventType = this.getAttribute('data-event');
+                        openModal(eventType);
+                    }
+                });
+            });
+
+            // Event listeners para cards (también abren modal)
+            document.querySelectorAll('.event-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('register-btn') || e.target.closest('.register-btn')) {
+                        return; // No hacer nada si se clickeó el botón
+                    }
+                    const eventType = this.getAttribute('data-event');
+                    openModal(eventType);
+                });
+            });
+
+            // Cerrar modal
+            document.querySelector('.close').onclick = closeModal;
+            
+            // Cerrar modal al hacer click fuera
+            window.onclick = function(event) {
+                const modal = document.getElementById('registrationModal');
+                if (event.target == modal) {
+                    closeModal();
+                }
+            }
+
+            // Form submission
+            document.getElementById('registrationForm').addEventListener('submit', handleFormSubmission);
+        }
+
+        function openModal(eventType) {
+            if (!CONFIG.eventos[eventType]) return;
+            
+            currentEvent = eventType;
+            const evento = CONFIG.eventos[eventType];
+            const inscritos = sistemaData.inscripcionesPorEvento[eventType] || 0;
+            const disponibles = evento.capacidad - inscritos;
+            
+            // Verificar si está lleno
+            if (disponibles <= 0) {
+                showNotification('Este evento está completo. ¿Te gustaría unirte a la lista de espera?', 'error');
+                return;
+            }
+            
+            document.getElementById('modalTitle').textContent = evento.nombre;
+            document.getElementById('modalSubtitle').textContent = 
+                `${evento.fecha} • ${disponibles} cupos disponibles`;
+            document.getElementById('eventoSeleccionado').value = eventType;
+            document.getElementById('timestamp').value = new Date().toISOString();
+            document.getElementById('numero-registro').value = generateRegistrationNumber();
+            
+            document.getElementById('registrationModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('registrationModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            document.getElementById('registrationForm').reset();
+        }
+
+        async function handleFormSubmission(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            // Mostrar loading
+            submitBtn.innerHTML = '<div class="loading"></div>Procesando...';
+            submitBtn.disabled = true;
+            
+            try {
+                const formData = new FormData(e.target);
+                const data = Object.fromEntries(formData);
+                
+                console.log('📤 Enviando datos:', data);
+                
+                // Validar datos
+                if (!validateFormData(data)) {
+                    throw new Error('Por favor completa todos los campos requeridos');
+                }
+                
+                // Verificar capacidad nuevamente
+                const evento = CONFIG.eventos[currentEvent];
+                const inscritos = sistemaData.inscripcionesPorEvento[currentEvent] || 0;
+                
+                if (inscritos >= evento.capacidad) {
+                    throw new Error('Lo sentimos, este evento se llenó mientras completabas el formulario');
+                }
+                
+                // Registrar inscripción localmente
+                await registerLocalInscription(data);
+                
+                // Intentar enviar al servidor
+                console.log('🌐 Conectando con servidor...');
+                const serverResult = await submitToServer(data);
+                
+                if (serverResult && serverResult.success) {
+                    showNotification(`¡Inscripción exitosa! Te hemos registrado para ${evento.nombre}`, 'success');
+                    console.log('✅ Inscripción completada:', serverResult);
+                } else {
+                    showNotification('Inscripción guardada localmente. Puede haber un problema de conexión.', 'error');
+                    console.warn('⚠️ Problema con servidor:', serverResult);
+                }
+                
+                updateEventStatus(currentEvent);
+                closeModal();
+                
+            } catch (error) {
+                console.error('❌ Error en inscripción:', error);
+                showNotification(error.message || 'Error al procesar inscripción. Inténtalo de nuevo.', 'error');
+            } finally {
+                // Restaurar botón
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        function validateFormData(data) {
+            const required = ['nombre', 'email', 'tipo', 'evento'];
+            return required.every(field => data[field] && data[field].trim());
+        }
+
+        async function registerLocalInscription(data) {
+            const registrationId = data.numero_registro;
+            
+            // Guardar inscripción
+            sistemaData.inscripciones[registrationId] = {
+                ...data,
+                timestamp: new Date().toISOString(),
+                status: 'confirmed'
+            };
+            
+            // Actualizar contadores
+            sistemaData.inscripcionesPorEvento[currentEvent] = 
+                (sistemaData.inscripcionesPorEvento[currentEvent] || 0) + 1;
+            sistemaData.totalInscripciones++;
+            
+            // Guardar en localStorage
+            saveToLocalStorage();
+            updateAllCounters();
+            
+            console.log('💾 Inscripción guardada localmente');
+        }
+
+        async function submitToServer(data) {
+            try {
+                console.log('📡 Enviando a:', CONFIG.scriptURL);
+                
+                const response = await fetch(CONFIG.scriptURL, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                console.log('📨 Respuesta recibida:', response);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                console.log('📋 Resultado del servidor:', result);
+                
+                return result;
+                
+            } catch (error) {
+                console.error('🔥 Error de conexión:', error);
+                throw new Error('No se pudo conectar con el servidor. Tu inscripción se guardó localmente.');
+            }
+        }
+
+        function updateEventStatus(eventKey) {
+            const inscritos = sistemaData.inscripcionesPorEvento[eventKey] || 0;
+            const capacidad = CONFIG.eventos[eventKey].capacidad;
+            const porcentaje = (inscritos / capacidad) * 100;
+            const disponibles = capacidad - inscritos;
+            
+            // Actualizar contadores
+            document.getElementById(`${eventKey}-count`).textContent = inscritos;
+            document.getElementById(`${eventKey}-available`).textContent = disponibles;
+            
+            // Actualizar barra de progreso
+            const bar = document.getElementById(`${eventKey}-bar`);
+            if (bar) {
+                bar.style.width = `${porcentaje}%`;
+                
+                // Cambiar color según ocupación
+                if (porcentaje >= 90) {
+                    bar.style.background = 'linear-gradient(90deg, #f44336, #ff7043)';
+                } else if (porcentaje >= 70) {
+                    bar.style.background = 'linear-gradient(90deg, #ff9800, #ffb74d)';
+                } else {
+                    bar.style.background = 'linear-gradient(90deg, #4caf50, #8bc34a)';
+                }
+            }
+            
+            // Actualizar status badge
+            const card = document.querySelector(`[data-event="${eventKey}"]`);
+            const statusBadge = card.querySelector('.event-status');
+            const button = card.querySelector('.register-btn');
+            
+            if (disponibles <= 0) {
+                statusBadge.textContent = 'Completo';
+                statusBadge.className = 'event-status status-full';
+                button.textContent = 'Evento Completo';
+                button.className = 'register-btn btn-full';
+                button.disabled = true;
+            } else if (porcentaje >= 80) {
+                statusBadge.textContent = '¡Últimos Cupos!';
+                statusBadge.className = 'event-status status-filling';
+            } else {
+                statusBadge.textContent = 'Disponible';
+                statusBadge.className = 'event-status status-available';
+            }
+            
+            // Marcar como registrado si el usuario ya se inscribió
+            const userRegistrations = Object.values(sistemaData.inscripciones);
+            const userEmail = localStorage.getItem('userEmail');
+            
+            if (userEmail && userRegistrations.some(reg => reg.email === userEmail && reg.evento === eventKey)) {
+                button.textContent = '✅ Ya Registrado';
+                button.className = 'register-btn registered';
+                button.disabled = true;
+            }
+        }
+
+        function updateAllCounters() {
+            // Actualizar stats principales
+            document.getElementById('totalInscripciones').textContent = sistemaData.totalInscripciones;
+            
+            let cuposDisponibles = 0;
+            Object.keys(CONFIG.eventos).forEach(eventKey => {
+                updateEventStatus(eventKey);
+                const inscritos = sistemaData.inscripcionesPorEvento[eventKey] || 0;
+                cuposDisponibles += Math.max(0, CONFIG.eventos[eventKey].capacidad - inscritos);
+            });
+            
+            document.getElementById('cuposDisponibles').textContent = cuposDisponibles;
+        }
+
+        function startCountdownTimer() {
+            // Countdown para el primer evento (APA - 27 de septiembre)
+            const eventDate = new Date('2025-09-27');
+            
+            function updateCountdown() {
+                const now = new Date();
+                const timeLeft = eventDate - now;
+                const daysLeft = Math.ceil(timeLeft / (1000 * 60 * 60 * 24));
+                
+                document.getElementById('diasRestantes').textContent = Math.max(0, daysLeft);
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 1000 * 60 * 60); // Actualizar cada hora
+        }
+
+        function generateRegistrationNumber() {
+            const timestamp = Date.now();
+            const random = Math.floor(Math.random() * 1000);
+            return `PPOHA-${timestamp}-${random}`;
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const messageElement = document.getElementById('notificationMessage');
+            
+            messageElement.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem('ppohaSystem', JSON.stringify(sistemaData));
+            } catch (error) {
+                console.warn('No se pudo guardar en localStorage:', error);
+            }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const saved = localStorage.getItem('ppohaSystem');
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    sistemaData = { ...sistemaData, ...data };
+                }
+            } catch (error) {
+                console.warn('No se pudo cargar desde localStorage:', error);
+            }
+        }
+
+        // Función para exportar datos (para uso del coordinador)
+        function exportarDatos() {
+            const dataStr = JSON.stringify(sistemaData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `inscripciones-ppoha-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            
+            URL.revokeObjectURL(url);
+        }
+
+        // Función global para reset del sistema (solo para desarrollo)
+        function resetearSistema() {
+            if (confirm('¿Estás seguro? Esto borrará todas las inscripciones.')) {
+                sistemaData = {
+                    inscripciones: {},
+                    totalInscripciones: 0,
+                    inscripcionesPorEvento: {}
+                };
+                
+                Object.keys(CONFIG.eventos).forEach(eventKey => {
+                    sistemaData.inscripcionesPorEvento[eventKey] = 0;
+                });
+                
+                localStorage.removeItem('ppohaSystem');
+                updateAllCounters();
+                showNotification('Sistema reseteado exitosamente', 'success');
+            }
+        }
+
+        // Hacer funciones disponibles globalmente para debug
+        window.ppohaSystem = {
+            exportarDatos,
+            resetearSistema,
+            getData: () => sistemaData,
+            updateCounters: updateAllCounters
+        };
+
+        // Auto-save cada 30 segundos
+        setInterval(saveToLocalStorage, 30000);
+
+        console.log('✅ Sistema PPOHA-HTR cargado exitosamente');
+        console.log('💡 Usa ppohaSystem.exportarDatos() para exportar datos');
+        console.log('🔧 Usa ppohaSystem.resetearSistema() para limpiar datos');
+    </script>
+</body>
+</html>
